@@ -173,7 +173,7 @@ function stateAwal(){
 }
 var S = stateAwal();
 var tabAktif = "lampu", modeDenah = false, modeKamera = false, modeAtas = false, sisiAB = "A";
-var VERSI = "1.1.0";
+var VERSI = "1.2.0";
 var UPDATE_BASE = "https://raw.githubusercontent.com/Guntfk/light-lab-tfk/main/";
 try{
   var qp = new URLSearchParams(location.search);
@@ -372,13 +372,20 @@ function bangunVisualLampu(){
       if(v){ scene.remove(v.grup); scene.remove(v.garis); }
       var grup=new THREE.Group();
       var tiang=silinder(0.022,0.022,1,bahanBesi); grup.add(tiang);
+      var kakiKaki=[];
       for(var i=0;i<3;i++){
         var kaki=silinder(0.013,0.013,0.62,bahanBesi);
         var a=i/3*Math.PI*2;
         kaki.position.set(Math.cos(a)*0.20,0.16,Math.sin(a)*0.20);
         kaki.rotation.z=Math.cos(a)*0.62; kaki.rotation.x=-Math.sin(a)*0.62;
-        grup.add(kaki);
+        grup.add(kaki); kakiKaki.push(kaki);
       }
+      // lengan boom buat lampu tepat di atas kepala: tiang di samping, lengan mendatar
+      var lenganBoom=silinder(0.018,0.018,1.7,bahanBesi);
+      lenganBoom.rotation.z=Math.PI/2; lenganBoom.position.set(-0.85,2.8,0);
+      lenganBoom.visible=false; grup.add(lenganBoom);
+      var tiangBoom=silinder(0.022,0.022,1,bahanBesi);
+      tiangBoom.position.x=-1.7; tiangBoom.visible=false; grup.add(tiangBoom);
       var kepala=buatKepala(l); grup.add(kepala.grup);
       var label=labelSprite(l.nama); grup.add(label);
       var ring=new THREE.Mesh(new THREE.RingGeometry(0.30,0.36,40),
@@ -395,7 +402,7 @@ function bangunVisualLampu(){
       var garis=new THREE.Line(garisGeo,new THREE.LineDashedMaterial({color:0xffc95e,dashSize:0.09,gapSize:0.06,transparent:true,opacity:0.55}));
       scene.add(garis);
       grup.position.set(l.x,0,l.z);
-      v={grup:grup,tiang:tiang,kepala:kepala.grup,depanBahan:kepala.depanBahan,spot:spot,
+      v={grup:grup,tiang:tiang,kakiKaki:kakiKaki,lenganBoom:lenganBoom,tiangBoom:tiangBoom,kepala:kepala.grup,depanBahan:kepala.depanBahan,spot:spot,
          garis:garis,ring:ring,hit:hit,label:label,jenis:l.jenis,nama:l.nama,
          tx:l.x,tz:l.z,th:l.h};
       visualLampu[l.id]=v; scene.add(grup);
@@ -645,6 +652,15 @@ function animasi(){
     var hSekarang=v.kepala.position.y+(v.th-v.kepala.position.y)*0.3;
     v.kepala.position.y=hSekarang;
     v.tiang.scale.y=Math.max(0.1,hSekarang); v.tiang.position.y=hSekarang/2;
+    var diAtasKepala=Math.hypot(v.grup.position.x,v.grup.position.z)<0.06 && hSekarang>1.8;
+    v.tiang.visible=!diAtasKepala;
+    v.kakiKaki.forEach(function(k){k.visible=!diAtasKepala;});
+    v.lenganBoom.visible=diAtasKepala; v.tiangBoom.visible=diAtasKepala;
+    if(diAtasKepala){
+      v.lenganBoom.position.y=hSekarang+0.06;
+      v.tiangBoom.scale.y=Math.max(0.1,hSekarang+0.06);
+      v.tiangBoom.position.y=(hSekarang+0.06)/2;
+    }
     v.label.position.y=hSekarang+0.55;
     v.kepala.lookAt(SUBJEK);
     v.spot.position.copy(v.kepala.position);
@@ -799,6 +815,8 @@ function panelAtur(){
     +'<button class="tbtn" id="btnTinggi" style="flex:1;padding:11px;font-weight:700">⬆ Tinggikan</button></div>'
     +'<input type="range" id="gTinggi" min="0.3" max="3.5" step="0.05" value="'+l.h+'" style="height:34px">'
     +'<p class="ket">Geser buat naik-turun kepala lampu, 0,3 sampai 3,5 meter. Cahayanya langsung berubah.</p>'
+    +'<div class="barisTombol"><button class="tbtn" id="btnAtasKepala" style="flex:1;padding:12px;font-weight:700">⬇ Di Atas Kepala</button></div>'
+    +'<p class="ket">Top down: lampu pindah tepat di atas kepala model, cahaya jatuh tegak lurus ke bawah, bayangan lurus di bawah badan dan mata masuk bayangan. Tingginya mengikuti slider tinggi di atas.</p>'
     +geser("gKuat","Kekuatan flash",0,6,1,l.idx,function(v){return PECAHAN[v];})
     +geser("gSudut","Sudut arah, putar mengelilingi subjek",-180,180,1,sudutLampu(l),function(v){return Math.round(v)+"°";})
     +geser("gJarak","Jarak dari subjek",0.8,5,0.05,Math.hypot(l.x,l.z),function(v){return v.toFixed(2)+" m";})
@@ -827,6 +845,12 @@ function panelAtur(){
   sambungGeser("gTinggi",function(v){return v.toFixed(2)+" m";},aturTinggi);
   document.getElementById("btnRendah").addEventListener("click",function(){aturTinggi(l.h-0.2);catatRiwayat();});
   document.getElementById("btnTinggi").addEventListener("click",function(){aturTinggi(l.h+0.2);catatRiwayat();});
+  document.getElementById("btnAtasKepala").addEventListener("click",function(){
+    l.x=0; l.z=0;
+    if(l.h<2.2) aturTinggi(2.8);
+    bangunVisualLampu(); perbaruiCahaya(); perbaruiInfoAtur(); gambarDenah(); catatRiwayat();
+    toast(l.nama+" di atas kepala model, tinggi "+l.h.toFixed(2)+" m");
+  });
   sambungGeser("gSudut",function(v){return Math.round(v)+"°";},function(v){
     var d=Math.max(0.8,Math.hypot(l.x,l.z)), a=v*Math.PI/180;
     l.x=Math.sin(a)*d; l.z=Math.cos(a)*d; bangunVisualLampu(); perbaruiInfoAtur(); gambarDenah();
@@ -893,6 +917,8 @@ function preset(nama,ket,ruangan,lampu){
   return {nama:nama,ket:ket,ruangan:ruangan,lampu:lampu};
 }
 var PRESET=[
+ preset("Top Down","Lampu tepat di atas kepala model, cahaya jatuh tegak lurus ke bawah, bayangan lurus di bawah badan, mata masuk bayangan. Pengisi bawah sangat lemah biar wajah tidak hilang, boleh dimatikan",2,[
+   ["Atas Kepala","octabox",0,0,2.8,1,5600,0],["Pengisi Bawah","umbrella",0,2.6,0.45,6,5600,0]]),
  preset("Beauty Editorial","Lembut merata, kulit bersih",6,[
    ["Key","octabox",0,2.4,1.9,2,5600,0],["Fill","softbox",-2.2,2.2,1.6,4,5600,0],["Rim","stripbox",1.8,-1.6,2.0,3,5600,0]]),
  preset("Split","Separuh wajah terang, separuh gelap",2,[
