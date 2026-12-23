@@ -207,7 +207,7 @@ function stateAwal(){
 }
 var S = stateAwal();
 var tabAktif = "lampu", modeDenah = false, modeKamera = false, modeAtas = false, sisiAB = "A";
-var VERSI = "1.3.0";
+var VERSI = "1.3.1";
 var UPDATE_BASE = "https://raw.githubusercontent.com/Guntfk/light-lab-tfk/main/";
 try{
   var qp = new URLSearchParams(location.search);
@@ -298,154 +298,117 @@ function latheM(titik,mat,skalaX,skalaZ){
   return m;
 }
 
-function buatKepalaOrang(o,matKulit,matRambut){
-  var g = new THREE.Group(); g.position.y = 1.50;
-  var wanita = o.jenis==="wanita";
-  // Tengkorak, rahang, pipi, dagu
-  g.add(bolaM(0.116,matKulit,0,0.105,0,0.92,1.13,0.98));
-  g.add(bolaM(0.082,matKulit,0,0.018,0.018,0.88,0.82,0.9));
-  g.add(bolaM(0.045,matKulit,-0.062,0.055,0.062,1,0.8,0.7));
-  g.add(bolaM(0.045,matKulit, 0.062,0.055,0.062,1,0.8,0.7));
-  g.add(bolaM(0.034,matKulit,0,-0.018,0.052,0.9,0.65,0.8));
-  // Telinga
-  g.add(bolaM(0.026,matKulit,-0.104,0.085,0,0.45,1,0.7));
-  g.add(bolaM(0.026,matKulit, 0.104,0.085,0,0.45,1,0.7));
-  // Hidung
-  g.add(kapsulM(0.013,0.035,matKulit,0,0.082,0.108,0.5,0,0));
-  g.add(bolaM(0.016,matKulit,0,0.058,0.112,1.25,0.65,0.8));
-  // Mata: putih, iris, titik cahaya, bulu mata atas
-  var matPutih = bahanModel("#f7f3ec",0.35), matIris = bahanModel(o.mata||"#2b1a12",0.25);
-  [-1,1].forEach(function(s){
-    g.add(bolaM(0.019,matPutih,0.043*s,0.12,0.102,1.35,0.85,0.55));
-    g.add(bolaM(0.0105,matIris,0.043*s,0.12,0.116,1,1.15,0.55));
-    g.add(bolaM(0.0028,bahanModel("#ffffff",0.2),0.046*s,0.127,0.119,1,1,0.5));
-    g.add(kapsulM(0.0035,0.03,bahanModel("#1c1410",0.6),0.043*s,0.136,0.108,0,0,Math.PI/2-0.12*s));
-    // Alis
-    g.add(kapsulM(0.005,0.034,matRambut,0.045*s,0.158,0.1,0.15,0,Math.PI/2-(wanita?0.22:0.1)*s));
-  });
-  // Bibir
-  var matBibir = bahanModel(wanita?"#b44a5a":"#9a5a52",0.45);
-  g.add(bolaM(0.02,matBibir,0,0.032,0.096,1.65,0.55,0.65));
-  g.add(bolaM(0.017,matBibir,0,0.02,0.094,1.45,0.6,0.65));
-  // Rambut
-  if(wanita){
-    var tutup = bagian(new THREE.SphereGeometry(0.126,30,22,0,Math.PI*2,0,1.72),matRambut,0,0.145,-0.03,0.99,1.14,1.03,-0.42,0,0);
-    tutup.material = matRambut; g.add(tutup);
-    g.add(bolaM(0.125,matRambut,0,-0.1,-0.082,1.02,2.05,0.58));       // rambut belakang jatuh ke punggung
-    g.add(kapsulM(0.032,0.3,matRambut,-0.108,-0.08,0.018,0.06,0,0.05)); // untaian samping
-    g.add(kapsulM(0.032,0.3,matRambut, 0.108,-0.08,0.018,0.06,0,-0.05));
-    g.add(bolaM(0.07,matRambut,0,0.205,-0.03,1.25,0.62,1.1));          // volume atas
-  }else{
-    var tutupP = bagian(new THREE.SphereGeometry(0.124,30,22,0,Math.PI*2,0,1.58),matRambut,0,0.148,-0.028,0.97,1.1,1.0,-0.38,0,0);
-    g.add(tutupP);
-    g.add(bolaM(0.105,matRambut,0,0.045,-0.062,1.0,1.05,0.72));        // belakang dan samping pendek
-    g.add(bolaM(0.075,matRambut,0.012,0.212,-0.012,1.3,0.58,1.15));    // jambul atas
-    if(o.jenggot){
-      g.add(bolaM(0.078,bahanModel(o.rambut,0.85),0,-0.005,0.045,0.95,0.78,0.82));
-      g.add(bolaM(0.02,matBibir,0,0.028,0.1,1.6,0.55,0.6));
-    }
-  }
+// Manekin tanpa wajah permintaan Paduka: kepala polos warna kulit, badan mulus,
+// tanpa rambut, tanpa jari, tanpa detail kecil. Siluet halus dari profil lathe.
+function profilHalus(titik,jumlah){
+  var kurva=new THREE.SplineCurve(titik.map(function(t){return new THREE.Vector2(t[0],t[1]);}));
+  return kurva.getPoints(jumlah||40).map(function(p){return [Math.max(0.001,p.x),p.y];});
+}
+function latheHalus(titik,mat,skalaX,skalaZ){
+  return latheM(profilHalus(titik,44),mat,skalaX,skalaZ);
+}
+// Ruas anggota badan meruncing: silinder r atas ke r bawah + tutup bola halus.
+function ruasM(rAtas,rBawah,panjang,mat){
+  var g=new THREE.Group();
+  g.add(bagian(new THREE.CylinderGeometry(rAtas,rBawah,panjang,24),mat,0,-panjang/2,0));
+  g.add(bolaM(rAtas,mat,0,0,0,1,0.82,1));
+  g.add(bolaM(rBawah,mat,0,-panjang,0,1,0.82,1));
   return g;
 }
-
-function buatTangan(matKulit,sisi){
-  var g = new THREE.Group();
-  g.add(bolaM(0.042,matKulit,0,-0.035,0,0.78,1.3,0.42));               // telapak
-  for(var i=0;i<4;i++){                                                  // empat jari
-    var panjang = [0.045,0.055,0.052,0.04][i];
-    g.add(kapsulM(0.0085,panjang,matKulit,(-0.024+i*0.016),-0.095-panjang/2,0.002,0.08,0,(i-1.5)*0.05));
-  }
-  g.add(kapsulM(0.0095,0.04,matKulit,0.04*sisi,-0.055,0.012,0.25,0,-0.65*sisi)); // jempol
+function buatKepalaManekin(wanita,matKulit){
+  var g=new THREE.Group(); g.position.y=1.485;
+  // Kepala telur polos: dagu sempit, pipi lembut, ubun-ubun bulat. Tanpa wajah, tanpa rambut.
+  var kepala=latheHalus([
+    [0.012,-0.045],[0.052,-0.035],[0.078,0.005],[0.094,0.06],[0.1,0.115],
+    [0.096,0.17],[0.08,0.215],[0.052,0.245],[0.012,0.258]
+  ],matKulit,wanita?0.9:0.94,0.96);
+  kepala.scale.multiplyScalar(1.07); g.add(kepala);
   return g;
 }
-
-function buatLenganModel(o,sisi,matKulit,matBaju){
-  var wanita = o.jenis==="wanita";
-  var bahu = new THREE.Group();
-  bahu.position.set((wanita?0.185:0.215)*sisi,1.40,0);
-  bahu.add(bolaM(wanita?0.05:0.058,matBaju,0,0.01,0,1,1.05,1));           // bahu / lengan baju
-  var atasMat = wanita?matKulit:matBaju;                                 // gaun tanpa lengan, kemeja berlengan
-  bahu.add(kapsulM(wanita?0.046:0.056,0.2,atasMat,0,-0.15,0));
-  var siku = new THREE.Group(); siku.position.y = -0.29; bahu.add(siku);
-  siku.add(bolaM(0.04,matKulit,0,0,0,0.9,0.9,0.9));
-  siku.add(kapsulM(0.041,0.18,matKulit,0,-0.125,0));
-  var tangan = buatTangan(matKulit,sisi); tangan.position.y = -0.27; siku.add(tangan);
-  // Pose 1: berdiri natural, tangan rileks sedikit menekuk ke depan
-  bahu.rotation.set(-0.07,0,(wanita?0.16:0.13)*sisi);
-  siku.rotation.x = -0.3;
+function buatLenganManekin(o,sisi,matKulit,matBaju){
+  var wanita=o.jenis==="wanita";
+  var bahu=new THREE.Group();
+  bahu.position.set((wanita?0.168:0.2)*sisi,1.405,0);
+  // Bahu mulus menyatu ke badan
+  bahu.add(bolaM(wanita?0.052:0.064,wanita?matKulit:matBaju,0,0.005,0,1,1.08,1));
+  var atas=ruasM(wanita?0.05:0.06,wanita?0.038:0.047,0.26,wanita?matKulit:matBaju);
+  bahu.add(atas);
+  var siku=new THREE.Group(); siku.position.y=-0.26; bahu.add(siku);
+  var bawah=ruasM(wanita?0.037:0.043,wanita?0.027:0.031,0.24,matKulit);
+  siku.add(bawah);
+  // Tangan polos meruncing, tanpa jari
+  var tangan=latheHalus([[0.012,0],[0.027,-0.03],[0.03,-0.075],[0.024,-0.125],[0.01,-0.155]],
+    matKulit,0.82,0.5);
+  tangan.position.y=-0.24; siku.add(tangan);
+  bahu.rotation.set(-0.06,0,(wanita?0.14:0.11)*sisi);
+  siku.rotation.x=-0.24;
   return bahu;
 }
-
-function buatKakiModel(o,sisi,matKulit,matCelana,matSepatu){
-  var wanita = o.jenis==="wanita";
-  var pinggul = new THREE.Group();
-  pinggul.position.set((wanita?0.095:0.105)*sisi,0.9,0);
+function buatKakiManekin(o,sisi,matKulit,matBawah,matSepatu){
+  var wanita=o.jenis==="wanita";
+  var pinggul=new THREE.Group();
+  pinggul.position.set((wanita?0.088:0.1)*sisi,0.9,0);
+  var paha=ruasM(wanita?0.072:0.088,wanita?0.05:0.064,0.42,wanita?matKulit:matBawah);
+  pinggul.add(paha);
+  var lutut=new THREE.Group(); lutut.position.y=-0.42; pinggul.add(lutut);
+  var betis=ruasM(wanita?0.048:0.06,wanita?0.028:0.038,0.4,wanita?matKulit:matBawah);
+  // Betis sedikit menonjol ke belakang
+  betis.position.z=-0.006; lutut.add(betis);
+  lutut.add(bolaM(wanita?0.042:0.05,matKulit,0,-0.405,-0.012,0.85,0.8,0.9)); // mata kaki
   if(wanita){
-    pinggul.add(kapsulM(0.068,0.3,matKulit,0,-0.2,0));                  // paha, sebagian di dalam gaun
+    // Sepatu hak sederhana mulus
+    lutut.add(bolaM(0.04,matSepatu,0,-0.45,0.038,0.8,0.42,1.9));
+    lutut.add(bagian(new THREE.CylinderGeometry(0.009,0.013,0.07,12),matSepatu,0,-0.465,-0.032));
   }else{
-    pinggul.add(kapsulM(0.082,0.3,matCelana,0,-0.2,0));                 // paha celana
+    lutut.add(bolaM(0.048,matSepatu,0,-0.462,0.042,0.92,0.5,2.0));
   }
-  var lutut = new THREE.Group(); lutut.position.y = -0.42; pinggul.add(lutut);
-  if(wanita){
-    lutut.add(kapsulM(0.05,0.26,matKulit,0,-0.19,0.004));               // betis
-    lutut.add(bolaM(0.045,matSepatu,0,-0.415,0.045,0.82,0.5,1.85));     // sepatu hak
-    lutut.add(bagian(new THREE.CylinderGeometry(0.011,0.014,0.075,10),matSepatu,0,-0.445,-0.035));
-  }else{
-    lutut.add(kapsulM(0.062,0.26,matCelana,0,-0.19,0));                 // betis celana
-    lutut.add(bolaM(0.052,matSepatu,0,-0.435,0.05,0.95,0.55,2.0));      // sepatu
-    lutut.add(bagian(new THREE.BoxGeometry(0.095,0.028,0.24),bahanModel("#e8e4da",0.7),0,-0.468,0.05));
-  }
-  pinggul.rotation.z = -0.035*sisi;
+  pinggul.rotation.z=-0.028*sisi;
+  pinggul.rotation.y=0.06*sisi;
   return pinggul;
 }
-
 function buatOrang(o){
-  var wanita = o.jenis==="wanita";
-  var g = new THREE.Group();
-  var matKulit = bahanModel(o.kulit,0.55);
-  var matRambut = bahanModel(o.rambut,0.82);
-  var matBaju = bahanModel(o.baju,0.72);
-  var matBawah = bahanModel(o.bawah||o.baju,0.78);
-  var matSepatu = bahanModel(o.sepatu||"#22242c",0.45);
+  var wanita=o.jenis==="wanita";
+  var g=new THREE.Group();
+  var matKulit=bahanModel(o.kulit,0.5);
+  var matBaju=bahanModel(o.baju,0.78);
+  var matBawah=bahanModel(o.bawah||o.baju,0.82);
+  var matSepatu=bahanModel(o.sepatu||"#22242c",0.5);
 
-  // Leher dan badan
-  g.add(kapsulM(0.042,0.07,matKulit,0,1.465,0));
+  // Leher meruncing + lereng bahu (trapezius) mulus
+  var leher=ruasM(0.04,0.054,0.12,matKulit); leher.position.y=1.545;
+  g.add(leher);
+  g.add(bolaM(0.09,wanita?matKulit:matBaju,0,1.435,0,wanita?1.5:1.78,0.62,0.85));
+
   if(wanita){
-    // Gaun midi: leher, dada, pinggang ramping, pinggul, rok mengembang, lipatan bawah
-    g.add(latheM([[0.30,0.36],[0.285,0.44],[0.235,0.62],[0.19,0.82],[0.172,0.92],[0.128,1.08],
-                  [0.145,1.2],[0.158,1.28],[0.135,1.38],[0.085,1.45],[0.055,1.48]],matBaju,0.96,0.78));
-    var ikat = bagian(new THREE.TorusGeometry(0.128,0.018,12,36),bahanModel(o.aksen||"#e8c87a",0.4),0,1.085,0,0.96,1,0.78,Math.PI/2,0,0);
-    g.add(ikat);
-    for(var i=0;i<9;i++){                                                // lipatan rok
-      var a = (i/9)*Math.PI*2;
-      g.add(kapsulM(0.011,0.28,matBaju,Math.sin(a)*0.238,0.52,Math.cos(a)*0.185,Math.cos(a)*0.3,0,-Math.sin(a)*0.3));
-    }
-    g.add(bolaM(0.09,matKulit,0,1.425,0.01,1.25,0.62,0.8));             // dada atas / leher gaun
+    // Gaun A-line mulus: dada, pinggang, pinggul, rok jatuh ke bawah lutut. Tanpa ikat, tanpa lipatan.
+    g.add(latheHalus([
+      [0.245,0.34],[0.235,0.46],[0.2,0.66],[0.168,0.86],[0.152,0.97],
+      [0.122,1.1],[0.138,1.22],[0.148,1.3],[0.128,1.385],[0.082,1.44],[0.05,1.47]
+    ],matBaju,0.94,0.76));
   }else{
-    // Kemeja: bahu lebar, dada, perut, pinggang, ujung kemeja di pinggul
-    g.add(latheM([[0.175,0.86],[0.185,0.94],[0.168,1.08],[0.182,1.24],[0.19,1.34],
-                  [0.16,1.42],[0.085,1.47],[0.055,1.49]],matBaju,1.14,0.76));
-    g.add(latheM([[0.172,0.8],[0.18,0.88],[0.175,0.96]],matBawah,1.08,0.78)); // pinggul celana
-    var kerah = bagian(new THREE.TorusGeometry(0.068,0.02,10,28),matBaju,0,1.465,0.005,1,1,0.85,Math.PI/2-0.25,0,0);
-    g.add(kerah);
-    for(var k=0;k<4;k++) g.add(bolaM(0.011,bahanModel("#e8e4da",0.4),0,1.34-k*0.11,0.142-k*0.004,1,1,0.5)); // kancing
-    g.add(bagian(new THREE.BoxGeometry(0.075,0.09,0.012),matBaju,-0.095,1.27,0.128,1,1,1,0,0.18,0)); // saku
+    // Kemeja mulus bahu lebar, tanpa kancing dan saku
+    g.add(latheHalus([
+      [0.162,0.88],[0.172,0.98],[0.162,1.1],[0.174,1.25],[0.18,1.345],
+      [0.158,1.42],[0.09,1.465],[0.052,1.485]
+    ],matBaju,1.16,0.76));
+    // Pinggul celana mulus
+    g.add(latheHalus([[0.16,0.78],[0.176,0.88],[0.17,0.97]],matBawah,1.1,0.78));
   }
 
-  g.add(buatKepalaOrang(o,matKulit,matRambut));
-  g.add(buatLenganModel(o,-1,matKulit,matBaju));
-  g.add(buatLenganModel(o, 1,matKulit,matBaju));
-  g.add(buatKakiModel(o,-1,matKulit,matBawah,matSepatu));
-  g.add(buatKakiModel(o, 1,matKulit,matBawah,matSepatu));
+  g.add(buatKepalaManekin(wanita,matKulit));
+  g.add(buatLenganManekin(o,-1,matKulit,matBaju));
+  g.add(buatLenganManekin(o, 1,matKulit,matBaju));
+  g.add(buatKakiManekin(o,-1,matKulit,matBawah,matSepatu));
+  g.add(buatKakiManekin(o, 1,matKulit,matBawah,matSepatu));
   g.scale.setScalar(o.skala||1);
   return g;
 }
 
 var ORANG = {
-  wanitaA:{jenis:"wanita",kulit:"#e6ad7e",rambut:"#241610",baju:"#6e1f30",aksen:"#e8c87a",sepatu:"#2a1a1e",skala:0.97},
-  priaA:  {jenis:"pria",  kulit:"#c98f5f",rambut:"#17120e",baju:"#2c4a73",bawah:"#1f2430",sepatu:"#1d1f26",skala:1.02},
-  wanitaB:{jenis:"wanita",kulit:"#b57a4e",rambut:"#0f0c0a",baju:"#14665e",aksen:"#f2d492",sepatu:"#20181c",skala:0.94},
-  priaB:  {jenis:"pria",  kulit:"#e0aa7c",rambut:"#3a2618",baju:"#e6ddcb",bawah:"#5b4632",sepatu:"#3a2a1e",skala:1.0,jenggot:true}
+  wanitaA:{jenis:"wanita",kulit:"#d99a68",rambut:"#241610",baju:"#641c2c",aksen:"#e8c87a",sepatu:"#2a1a1e",skala:0.97},
+  priaA:  {jenis:"pria",  kulit:"#b97f52",rambut:"#17120e",baju:"#24405f",bawah:"#1f2430",sepatu:"#1d1f26",skala:1.02},
+  wanitaB:{jenis:"wanita",kulit:"#a06a42",rambut:"#0f0c0a",baju:"#17594f",aksen:"#f2d492",sepatu:"#20181c",skala:0.94},
+  priaB:  {jenis:"pria",  kulit:"#cf9464",rambut:"#3a2618",baju:"#d8cbb2",bawah:"#5b4632",sepatu:"#3a2a1e",skala:1.0,jenggot:true}
 };
 function bangunModel(){
   while(manekin.children.length) manekin.remove(manekin.children[0]);
@@ -825,9 +788,11 @@ function animasi(){
     v.kepala.position.y=hSekarang;
     v.tiang.scale.y=Math.max(0.1,hSekarang); v.tiang.position.y=hSekarang/2;
     var diAtasKepala=Math.hypot(v.grup.position.x,v.grup.position.z)<0.06 && hSekarang>1.8;
-    v.tiang.visible=!diAtasKepala;
-    v.kakiKaki.forEach(function(k){k.visible=!diAtasKepala;});
-    v.lenganBoom.visible=diAtasKepala; v.tiangBoom.visible=diAtasKepala;
+    // Lightstand transparan total permintaan Paduka: tiang, kaki, boom tidak digambar,
+    // kepala lampu melayang, garis arah dan ring lantai tetap jadi penanda posisi.
+    v.tiang.visible=false;
+    v.kakiKaki.forEach(function(k){k.visible=false;});
+    v.lenganBoom.visible=false; v.tiangBoom.visible=false;
     if(diAtasKepala){
       v.lenganBoom.position.y=hSekarang+0.06;
       v.tiangBoom.scale.y=Math.max(0.1,hSekarang+0.06);
