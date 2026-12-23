@@ -8,27 +8,36 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;background:#101218;color:#eef0f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 #app{display:flex;flex-direction:column;height:100dvh}
-header{display:flex;align-items:center;gap:8px;padding:8px 12px 4px;background:#14161e}
-header .judul{line-height:1.05}
-header h1{margin:0;font-size:19px;letter-spacing:.4px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;background:#14161e}
+header .judul{line-height:1.05;flex:none}
+header h1{margin:0;font-size:19px;letter-spacing:.4px;white-space:nowrap}
 header h1 span{color:#ffc95e}
-header small{display:block;font-size:10px;color:#9aa3b5;letter-spacing:1.6px;text-transform:uppercase}
+header small{display:block;font-size:9px;color:#9aa3b5;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap}
 header .spasi{flex:1}
-.tbtn{background:#222635;color:#eef0f5;border:1px solid #333a4f;border-radius:9px;padding:7px 10px;font-size:13px;cursor:pointer}
-.tbtn:active{background:#2e3550}
-.tbtn.aktif{background:#ffc95e;color:#191b22;border-color:#ffc95e;font-weight:700}
+:root{--kuning:#ffc95e;--kuning-terang:#ffd47c;--tombol:#242a3d;--tombol-bawah:#1f2434;--garis-tombol:#3a425c;--teks:#f2f4f8}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;background:linear-gradient(180deg,#3d4665,#262c42 52%,#1c2133);color:var(--teks);border:1px solid #5a678c;border-radius:14px;font-size:13.5px;font-weight:700;line-height:1.25;cursor:pointer;touch-action:manipulation;text-shadow:0 1px 2px rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -4px 0 rgba(0,0,0,.42),0 3px 0 #0a0c12,0 8px 16px rgba(0,0,0,.45);transition:background .12s ease,border-color .12s ease,box-shadow .12s ease,transform .08s ease}
+.tbtn:active{background:linear-gradient(180deg,#2c3350,#1e2438);border-color:#4a5474;transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 #0a0c12,0 3px 8px rgba(0,0,0,.4)}
+.tbtn:focus-visible{outline:2px solid var(--kuning);outline-offset:2px}
+.tbtn.aktif{background:linear-gradient(180deg,#ffe6ad,#ffc95e 52%,#f2a81d);color:#1a1405;border-color:#ffe1a1;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(146,90,0,.55),0 3px 0 #7a4d00,0 8px 20px rgba(255,170,40,.38)}
+.tbtn.aktif:active{background:linear-gradient(180deg,#ffd47c,#f2a81d);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(146,90,0,.5),0 0 0 #7a4d00,0 3px 10px rgba(255,170,40,.3)}
+.tbtn.utama{background:linear-gradient(180deg,#ffe6ad,#ffc95e 52%,#f2a81d);color:#1a1405;border-color:#ffe1a1;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(146,90,0,.55),0 3px 0 #7a4d00,0 8px 20px rgba(255,170,40,.38)}
+.tbtn.utama:active{background:linear-gradient(180deg,#ffd47c,#f2a81d);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(146,90,0,.5),0 0 0 #7a4d00,0 3px 10px rgba(255,170,40,.3)}
+.tbtn.bahaya{color:#ffa8a8;border-color:rgba(255,120,120,.45)}
+.tbtn.bahaya:active{background:rgba(255,90,90,.16)}
+.tbtn.ikonSaja{width:44px;padding:10px 0;flex:none}
 .tbtn:disabled{opacity:.35}
-#toolbar{display:flex;gap:6px;padding:4px 12px 8px;background:#14161e;overflow-x:auto;scrollbar-width:none}
+.ikon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#toolbar{display:flex;gap:8px;padding:6px 12px 10px;background:#14161e;overflow-x:auto;scrollbar-width:none}
 #toolbar::-webkit-scrollbar{display:none}
-#toolbar .tbtn{white-space:nowrap;font-size:12.5px;padding:6px 9px}
+#toolbar .tbtn{white-space:nowrap;font-size:13px;padding:10px 16px;border-radius:999px;flex:none}
 #viewWrap{position:relative;flex:1;min-height:180px;background:#0b0c10;touch-action:none}
 #viewWrap canvas.gl{display:block;width:100%;height:100%}
 #denah{position:absolute;inset:0;width:100%;height:100%;display:none;background:#151824}
 #petunjuk{position:absolute;left:8px;bottom:8px;background:rgba(10,11,16,.72);color:#cfd6e4;font-size:11px;padding:5px 8px;border-radius:8px;pointer-events:none;max-width:78%}
 #panelKamera{position:absolute;right:8px;top:8px;width:178px;background:rgba(16,18,26,.92);border:1px solid #333a4f;border-radius:12px;padding:10px;display:none;font-size:12px}
 #panelKamera h3{margin:0 0 6px;font-size:12.5px}
-#panelKamera .baris{display:flex;gap:5px;margin:6px 0}
-#panelKamera .tbtn{flex:1;padding:5px 2px;font-size:12px}
+#panelKamera .baris{display:flex;gap:8px;margin:8px 0}
+#panelKamera .tbtn{flex:1;min-height:44px;padding:10px 2px;font-size:13px}
 #panelKamera input[type=range]{width:100%}
 #meter{color:#ffc95e;font-weight:700}
 #panel{height:37dvh;min-height:190px;overflow-y:auto;background:#171a24;border-top:1px solid #262c3f;padding:10px 12px 14px}
@@ -40,37 +49,50 @@ header .spasi{flex:1}
 .kartu .nama{font-weight:700;font-size:14px}
 .kartu .jenis{font-size:11px;color:#9aa3b5}
 .kartu .spasi{flex:1}
-.saklar{width:44px;height:24px;border-radius:12px;background:#3a4157;border:none;position:relative;cursor:pointer;flex:none}
-.saklar::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfd6e4;transition:left .15s}
-.saklar.on{background:#ffc95e}
-.saklar.on::after{left:23px;background:#191b22}
-.pecahan{display:flex;align-items:center;gap:8px;margin-top:8px}
+.saklar{width:54px;height:34px;border-radius:999px;background:linear-gradient(180deg,#2a3049,#171b29);border:1px solid #5a678c;position:relative;cursor:pointer;flex:none;touch-action:manipulation;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.14);transition:background .15s ease}
+.saklar::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#aeb8cc);box-shadow:0 3px 7px rgba(0,0,0,.55),inset 0 1px 0 #fff;transition:left .15s ease}
+.saklar.on{background:linear-gradient(180deg,#ffd47c,#f2a81d);border-color:#ffe1a1;box-shadow:inset 0 2px 6px rgba(146,90,0,.45),0 4px 14px rgba(255,170,40,.35)}
+.saklar.on::after{left:23px;background:linear-gradient(180deg,#3a4157,#14161e)}
+.pecahan{display:flex;align-items:center;gap:8px;margin-top:10px}
 .pecahan b{font-size:16px;min-width:44px;text-align:center;color:#ffc95e}
-.pecahan .tbtn{flex:1;font-size:16px;padding:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
-.grid .tbtn{text-align:left;padding:9px;line-height:1.3}
+.pecahan .tbtn{flex:1;min-height:44px;font-size:18px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid .tbtn{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-height:60px;padding:12px 14px;line-height:1.3}
 .grid .tbtn small{display:block;color:#9aa3b5;font-size:10.5px;margin-top:2px}
 .grid .tbtn.aktif small{color:#4a3d16}
 label.geser{display:block;font-size:12.5px;margin:11px 0 3px}
 label.geser b{float:right;color:#ffc95e}
 input[type=range]{width:100%;accent-color:#ffc95e;height:26px;margin:0}
-.swatches{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 4px}
-.swatch{width:34px;height:34px;border-radius:9px;border:2px solid #333a4f;cursor:pointer;padding:0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.swatch{width:44px;height:44px;border-radius:13px;border:2px solid #5a678c;cursor:pointer;padding:0;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.28),0 3px 0 #0a0c12,0 7px 13px rgba(0,0,0,.4);transition:transform .08s ease,box-shadow .12s ease}
+.swatch:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 #0a0c12,0 3px 7px rgba(0,0,0,.4)}
 .swatch.aktif{border-color:#ffc95e;box-shadow:0 0 0 2px rgba(255,201,94,.35)}
-.barisTombol{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
-.barisTombol .tbtn{flex:1;min-width:70px}
+.barisTombol{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.barisTombol .tbtn{flex:1;min-width:76px;min-height:48px}
 .toggleBaris{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #262c3f;font-size:13px}
 .toggleBaris small{display:block;color:#9aa3b5;font-size:11px}
 .toggleBaris .spasi{flex:1}
 #tabs{display:flex;background:#12141c;border-top:1px solid #262c3f;padding-bottom:env(safe-area-inset-bottom)}
-#tabs button{flex:1;background:none;border:none;color:#9aa3b5;font-size:13px;padding:11px 2px 12px;cursor:pointer}
-#tabs button.aktif{color:#ffc95e;font-weight:700;box-shadow:inset 0 2px 0 #ffc95e}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;margin:6px 4px;background:none;border:1px solid transparent;border-radius:16px;color:#a7b0c2;font-size:12.5px;font-weight:700;padding:7px 2px 8px;cursor:pointer;touch-action:manipulation;transition:background .12s ease,color .12s ease,transform .08s ease}
+#tabs button .ikon{width:22px;height:22px}
+#tabs button:active{background:rgba(255,201,94,.12);transform:translateY(2px)}
+#tabs button.aktif{color:#1a1405;font-weight:800;background:linear-gradient(180deg,#ffe6ad,#ffc95e 52%,#f2a81d);border-color:#ffe1a1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -4px 0 rgba(146,90,0,.55),0 3px 0 #7a4d00,0 8px 18px rgba(255,170,40,.35)}
 #menuSimpan{position:absolute;inset:0;background:rgba(8,9,13,.66);display:none;align-items:center;justify-content:center;z-index:5}
 #menuSimpan .kotak{background:#1b1f2c;border:1px solid #333a4f;border-radius:16px;padding:16px;width:min(88%,360px);max-height:84%;overflow-y:auto}
 #menuSimpan h3{margin:0 0 4px;font-size:16px}
 .slot{display:flex;align-items:center;gap:7px;background:#222635;border-radius:11px;padding:9px;margin:8px 0;font-size:13px}
 .slot .spasi{flex:1}
 #toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,11,16,.9);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:20px;display:none;z-index:6;white-space:nowrap}
+#tutorial{position:absolute;inset:0;background:rgba(5,6,10,.78);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#tutorial .kotak{width:min(100%,420px);background:linear-gradient(180deg,#2b324c,#1a1e2e);border:1px solid #5a678c;border-radius:24px;padding:22px 20px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 44px rgba(0,0,0,.6)}
+#tutorial .langkah{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#ffc95e;margin:0 0 8px}
+#tutorial h3{margin:0 0 8px;font-size:21px;line-height:1.2}
+#tutorial p.isi{margin:0;font-size:14.5px;line-height:1.55;color:#d7dce8;min-height:66px}
+#tutorial .titik{display:flex;gap:7px;margin:16px 0}
+#tutorial .titik span{width:9px;height:9px;border-radius:50%;background:#3a4157;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+#tutorial .titik span.aktif{background:#ffc95e;box-shadow:0 0 10px rgba(255,190,70,.8)}
+#tutorial .barisTombol{margin:0}
+#tutorial .tbtn{min-height:52px}
 </style>
 </head>
 <body>
@@ -78,21 +100,21 @@ input[type=range]{width:100%;accent-color:#ffc95e;height:26px;margin:0}
   <header>
     <div class="judul"><h1>Light <span>Lab</span></h1><small>powered by TFK · v<span id="versiTeks">1.1.0</span></small></div>
     <div class="spasi"></div>
-    <button class="tbtn" id="btnPerbarui" style="background:#ffc95e;color:#1a1405;font-weight:700">🔄 Perbarui</button>
-    <button class="tbtn" id="btnUndo" title="Urungkan">↩</button>
-    <button class="tbtn" id="btnRedo" title="Ulangi">↪</button>
-    <button class="tbtn aktif" id="btnA">A</button>
-    <button class="tbtn" id="btnB">B</button>
+    <button class="tbtn utama" id="btnPerbarui"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Perbarui</button>
+    <button class="tbtn ikonSaja" id="btnUndo" title="Urungkan" aria-label="Urungkan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="tbtn ikonSaja" id="btnRedo" title="Ulangi" aria-label="Ulangi"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   </header>
   <div id="toolbar">
-    <button class="tbtn" id="btnDenah">🗺 Denah</button>
-    <button class="tbtn" id="btnKamera">📷 Kamera</button>
-    <button class="tbtn" id="btnAtas">⬆ Atas</button>
+    <button class="tbtn" id="btnDenah"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Denah</button>
+    <button class="tbtn" id="btnKamera"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4Z"/><circle cx="12" cy="13" r="3.5"/></svg>Kamera</button>
+    <button class="tbtn" id="btnAtas"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Atas</button>
     <button class="tbtn aktif" data-framing="penuh">Penuh</button>
     <button class="tbtn" data-framing="setengah">Setengah</button>
     <button class="tbtn" data-framing="wajah">Wajah</button>
-    <button class="tbtn" id="btnTangkap">⬇ Tangkap PNG</button>
-    <button class="tbtn" id="btnSimpan">💾 Simpan / Muat</button>
+    <button class="tbtn ikonSaja aktif" id="btnA" aria-label="Bandingan A">A</button>
+    <button class="tbtn ikonSaja" id="btnB" aria-label="Bandingan B">B</button>
+    <button class="tbtn" id="btnTangkap"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M6 10l6 6 6-6M4 20h16"/></svg>Tangkap PNG</button>
+    <button class="tbtn" id="btnSimpan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Simpan / Muat</button>
   </div>
   <div id="viewWrap">
     <canvas id="denah"></canvas>
@@ -114,7 +136,7 @@ input[type=range]{width:100%;accent-color:#ffc95e;height:26px;margin:0}
       <h3>Simpan / Muat Racikan</h3>
       <div style="font-size:12px;color:#9aa3b5">Tersimpan di HP ini saja, tidak perlu internet.</div>
       <div id="daftarSlot"></div>
-      <button class="tbtn" id="btnTutupSimpan" style="width:100%">Tutup</button>
+      <button class="tbtn" id="btnTutupSimpan" style="width:100%;min-height:48px">Tutup</button>
     </div></div>
     <div id="menuUpdate" style="position:absolute;inset:0;background:rgba(5,6,10,.72);display:none;align-items:center;justify-content:center;z-index:7">
       <div style="background:#1b1f2c;border:1px solid #333a4f;border-radius:16px;padding:16px;width:min(88%,360px)">
@@ -122,19 +144,31 @@ input[type=range]{width:100%;accent-color:#ffc95e;height:26px;margin:0}
         <div style="font-size:12.5px;color:#9aa3b5;line-height:1.5">Versi sekarang: <b id="versiSekarang" style="color:#fff"></b><br>
         Tekan tombol di bawah, aplikasi cek versi terbaru lewat internet. Kalau ada yang lebih baru, langsung diunduh dan dipasang sendiri, tidak perlu download APK lagi.</div>
         <div id="statusUpdate" style="font-size:13px;margin:12px 0;min-height:20px"></div>
-        <button class="tbtn" id="btnCekUpdate" style="width:100%;background:#ffc95e;color:#1a1405;font-weight:700;padding:11px">🔄 Cek &amp; Perbarui Sekarang</button>
-        <button class="tbtn" id="btnResetBundle" style="width:100%;margin-top:8px">Kembali ke versi bawaan APK</button>
-        <button class="tbtn" id="btnTutupUpdate" style="width:100%;margin-top:8px">Tutup</button>
+        <button class="tbtn utama" id="btnCekUpdate" style="width:100%;min-height:52px"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Cek &amp; Perbarui Sekarang</button>
+        <button class="tbtn" id="btnResetBundle" style="width:100%;min-height:48px;margin-top:8px">Kembali ke versi bawaan APK</button>
+        <button class="tbtn" id="btnTutupUpdate" style="width:100%;min-height:48px;margin-top:8px">Tutup</button>
       </div>
     </div>
     <div id="toast"></div>
+    <div id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialJudul">
+      <div class="kotak">
+        <p class="langkah" id="tutorialLangkah"></p>
+        <h3 id="tutorialJudul"></h3>
+        <p class="isi" id="tutorialIsi"></p>
+        <div class="titik" id="tutorialTitik"></div>
+        <div class="barisTombol">
+          <button class="tbtn" id="btnTutorialLewati">Lewati</button>
+          <button class="tbtn utama" id="btnTutorialLanjut">Lanjut</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div id="panel"></div>
   <nav id="tabs">
-    <button data-tab="lampu" class="aktif">💡 Lampu</button>
-    <button data-tab="atur">🎚 Atur</button>
-    <button data-tab="studio">🏠 Studio</button>
-    <button data-tab="gaya">✨ Gaya</button>
+    <button data-tab="lampu" class="aktif"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1 2.1h-5c0-1.1-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></svg>Lampu</button>
+    <button data-tab="atur"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>Atur</button>
+    <button data-tab="studio"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9v11h12V9"/></svg>Studio</button>
+    <button data-tab="gaya"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Gaya</button>
   </nav>
 </div>
 <script src="three.min.js"></script>
@@ -167,13 +201,13 @@ function stateAwal(){
   return {
     lampu:[buatLampu("Key","softbox",-1.9,2.1,1.9,2),buatLampu("Fill","beautydish",2.0,2.3,1.6,3),
            buatLampu("Rim","stripbox",1.7,-1.7,2.0,3)],
-    terpilih:1, ruangan:2.5, latar:"#6e747e", lantai:"#565b64", pose:0, putar:0,
+    terpilih:1, ruangan:2.5, latar:"#6e747e", lantai:"#565b64", pose:0, putar:0, model:"wanita",
     lebar:6, dalam:9, lensa:50, exposure:1.05
   };
 }
 var S = stateAwal();
 var tabAktif = "lampu", modeDenah = false, modeKamera = false, modeAtas = false, sisiAB = "A";
-var VERSI = "1.2.0";
+var VERSI = "1.3.0";
 var UPDATE_BASE = "https://raw.githubusercontent.com/Guntfk/light-lab-tfk/main/";
 try{
   var qp = new URLSearchParams(location.search);
@@ -232,72 +266,210 @@ function buatStudio(){
   scene.add(latarMesh);
 }
 
-/* Manekin dari primitif */
+/* ============ Model manusia, kerangka bisa diubah pose ============ */
 var manekin = new THREE.Group(); scene.add(manekin);
-var kulit = bahan(0xe8bfa5,0.6), gaunBahan = bahan(0x7a2436,0.55), rambutBahan = bahan(0x241a14,0.8);
-var kepalaGrup, lenganKiri, lenganKanan, sikuKiri, sikuKanan, badanGrup, kubus, pahaKiri, pahaKanan, betisKiri, betisKanan, gaunMesh;
+var modelTerpasang = null;
 function silinder(r1,r2,p,b){ var m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,p,20),b); m.castShadow=true; return m; }
 function bola(r,b,sx,sy,sz){ var m=new THREE.Mesh(new THREE.SphereGeometry(r,28,22),b); m.scale.set(sx||1,sy||1,sz||1); m.castShadow=true; return m; }
-function buatLengan(sisi){
-  var bahu=new THREE.Group(); bahu.position.set(0.21*sisi,0.42,0);
-  var atas=silinder(0.045,0.04,0.30,kulit); atas.position.y=-0.15; bahu.add(atas);
-  var siku=new THREE.Group(); siku.position.y=-0.30; bahu.add(siku);
-  var bawah=silinder(0.038,0.032,0.27,kulit); bawah.position.y=-0.135; siku.add(bawah);
-  var tangan=bola(0.045,kulit,0.8,1.25,0.5); tangan.position.y=-0.30; siku.add(tangan);
-  return {bahu:bahu,siku:siku};
+var cacheBahan = {};
+function bahanModel(warna,kasar){
+  var kunci = warna+"_"+(kasar==null?0.65:kasar);
+  if(!cacheBahan[kunci]) cacheBahan[kunci] = new THREE.MeshStandardMaterial({
+    color:new THREE.Color(warna), roughness:kasar==null?0.65:kasar, metalness:0});
+  return cacheBahan[kunci];
 }
-function buatManekin(){
-  badanGrup = new THREE.Group(); manekin.add(badanGrup);
-  gaunMesh = silinder(0.16,0.42,1.05,gaunBahan); gaunMesh.position.y=0.55; badanGrup.add(gaunMesh);
-  var dada = bola(0.185,gaunBahan,1,1.25,0.78); dada.position.y=1.18; badanGrup.add(dada);
-  var leher = silinder(0.045,0.05,0.14,kulit); leher.position.y=1.44; badanGrup.add(leher);
-  kepalaGrup = new THREE.Group(); kepalaGrup.position.y=1.52; badanGrup.add(kepalaGrup);
-  var kepala = bola(0.125,kulit,0.92,1.12,0.98); kepala.position.y=0.10; kepalaGrup.add(kepala);
-  var rambut = bola(0.132,rambutBahan,0.98,1.14,1.02); rambut.position.set(0,0.13,-0.028); kepalaGrup.add(rambut);
-  var rambutBawah = silinder(0.10,0.13,0.42,rambutBahan); rambutBawah.position.set(0,-0.14,-0.10); kepalaGrup.add(rambutBawah);
-  var lk=buatLengan(-1), lkn=buatLengan(1);
-  lenganKiri=lk.bahu; sikuKiri=lk.siku; lenganKanan=lkn.bahu; sikuKanan=lkn.siku;
-  lenganKiri.position.y=1.32; lenganKanan.position.y=1.32;
-  badanGrup.add(lenganKiri); badanGrup.add(lenganKanan);
-  function kaki(sisi){
-    var paha=new THREE.Group(); paha.position.set(0.11*sisi,0.92,0);
-    var pm=silinder(0.065,0.05,0.42,kulit); pm.position.y=-0.21; paha.add(pm);
-    var betis=new THREE.Group(); betis.position.y=-0.42; paha.add(betis);
-    var bm=silinder(0.045,0.035,0.42,kulit); bm.position.y=-0.21; betis.add(bm);
-    var sepatu=bola(0.05,bahan(0x1c1c22,0.4),0.9,0.55,1.9); sepatu.position.set(0,-0.44,0.05); betis.add(sepatu);
-    manekin.add(paha); return {paha:paha,betis:betis};
+function bagian(geo,mat,x,y,z,sx,sy,sz,rx,ry,rz){
+  var m = new THREE.Mesh(geo,mat);
+  m.position.set(x||0,y||0,z||0);
+  m.scale.set(sx||1,sy||1,sz||1);
+  m.rotation.set(rx||0,ry||0,rz||0);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function bolaM(r,mat,x,y,z,sx,sy,sz){ return bagian(new THREE.SphereGeometry(r,26,20),mat,x,y,z,sx,sy,sz); }
+function kapsulM(r,panjang,mat,x,y,z,rx,ry,rz){
+  return bagian(new THREE.CapsuleGeometry(r,panjang,6,16),mat,x,y,z,1,1,1,rx,ry,rz);
+}
+function latheM(titik,mat,skalaX,skalaZ){
+  var pts = titik.map(function(t){ return new THREE.Vector2(Math.max(0.001,t[0]),t[1]); });
+  var m = new THREE.Mesh(new THREE.LatheGeometry(pts,36),mat);
+  m.scale.set(skalaX||1,1,skalaZ||0.76);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+function buatKepalaOrang(o,matKulit,matRambut){
+  var g = new THREE.Group(); g.position.y = 1.50;
+  var wanita = o.jenis==="wanita";
+  // Tengkorak, rahang, pipi, dagu
+  g.add(bolaM(0.116,matKulit,0,0.105,0,0.92,1.13,0.98));
+  g.add(bolaM(0.082,matKulit,0,0.018,0.018,0.88,0.82,0.9));
+  g.add(bolaM(0.045,matKulit,-0.062,0.055,0.062,1,0.8,0.7));
+  g.add(bolaM(0.045,matKulit, 0.062,0.055,0.062,1,0.8,0.7));
+  g.add(bolaM(0.034,matKulit,0,-0.018,0.052,0.9,0.65,0.8));
+  // Telinga
+  g.add(bolaM(0.026,matKulit,-0.104,0.085,0,0.45,1,0.7));
+  g.add(bolaM(0.026,matKulit, 0.104,0.085,0,0.45,1,0.7));
+  // Hidung
+  g.add(kapsulM(0.013,0.035,matKulit,0,0.082,0.108,0.5,0,0));
+  g.add(bolaM(0.016,matKulit,0,0.058,0.112,1.25,0.65,0.8));
+  // Mata: putih, iris, titik cahaya, bulu mata atas
+  var matPutih = bahanModel("#f7f3ec",0.35), matIris = bahanModel(o.mata||"#2b1a12",0.25);
+  [-1,1].forEach(function(s){
+    g.add(bolaM(0.019,matPutih,0.043*s,0.12,0.102,1.35,0.85,0.55));
+    g.add(bolaM(0.0105,matIris,0.043*s,0.12,0.116,1,1.15,0.55));
+    g.add(bolaM(0.0028,bahanModel("#ffffff",0.2),0.046*s,0.127,0.119,1,1,0.5));
+    g.add(kapsulM(0.0035,0.03,bahanModel("#1c1410",0.6),0.043*s,0.136,0.108,0,0,Math.PI/2-0.12*s));
+    // Alis
+    g.add(kapsulM(0.005,0.034,matRambut,0.045*s,0.158,0.1,0.15,0,Math.PI/2-(wanita?0.22:0.1)*s));
+  });
+  // Bibir
+  var matBibir = bahanModel(wanita?"#b44a5a":"#9a5a52",0.45);
+  g.add(bolaM(0.02,matBibir,0,0.032,0.096,1.65,0.55,0.65));
+  g.add(bolaM(0.017,matBibir,0,0.02,0.094,1.45,0.6,0.65));
+  // Rambut
+  if(wanita){
+    var tutup = bagian(new THREE.SphereGeometry(0.126,30,22,0,Math.PI*2,0,1.72),matRambut,0,0.145,-0.03,0.99,1.14,1.03,-0.42,0,0);
+    tutup.material = matRambut; g.add(tutup);
+    g.add(bolaM(0.125,matRambut,0,-0.1,-0.082,1.02,2.05,0.58));       // rambut belakang jatuh ke punggung
+    g.add(kapsulM(0.032,0.3,matRambut,-0.108,-0.08,0.018,0.06,0,0.05)); // untaian samping
+    g.add(kapsulM(0.032,0.3,matRambut, 0.108,-0.08,0.018,0.06,0,-0.05));
+    g.add(bolaM(0.07,matRambut,0,0.205,-0.03,1.25,0.62,1.1));          // volume atas
+  }else{
+    var tutupP = bagian(new THREE.SphereGeometry(0.124,30,22,0,Math.PI*2,0,1.58),matRambut,0,0.148,-0.028,0.97,1.1,1.0,-0.38,0,0);
+    g.add(tutupP);
+    g.add(bolaM(0.105,matRambut,0,0.045,-0.062,1.0,1.05,0.72));        // belakang dan samping pendek
+    g.add(bolaM(0.075,matRambut,0.012,0.212,-0.012,1.3,0.58,1.15));    // jambul atas
+    if(o.jenggot){
+      g.add(bolaM(0.078,bahanModel(o.rambut,0.85),0,-0.005,0.045,0.95,0.78,0.82));
+      g.add(bolaM(0.02,matBibir,0,0.028,0.1,1.6,0.55,0.6));
+    }
   }
-  var kk=kaki(-1), kn=kaki(1);
-  pahaKiri=kk.paha; betisKiri=kk.betis; pahaKanan=kn.paha; betisKanan=kn.betis;
-  kubus = new THREE.Mesh(new THREE.BoxGeometry(0.55,0.55,0.55), bahan(0xd8dbe0,0.9));
-  kubus.position.set(0,0.275,-0.05); kubus.castShadow=true; kubus.receiveShadow=true;
-  manekin.add(kubus);
+  return g;
+}
+
+function buatTangan(matKulit,sisi){
+  var g = new THREE.Group();
+  g.add(bolaM(0.042,matKulit,0,-0.035,0,0.78,1.3,0.42));               // telapak
+  for(var i=0;i<4;i++){                                                  // empat jari
+    var panjang = [0.045,0.055,0.052,0.04][i];
+    g.add(kapsulM(0.0085,panjang,matKulit,(-0.024+i*0.016),-0.095-panjang/2,0.002,0.08,0,(i-1.5)*0.05));
+  }
+  g.add(kapsulM(0.0095,0.04,matKulit,0.04*sisi,-0.055,0.012,0.25,0,-0.65*sisi)); // jempol
+  return g;
+}
+
+function buatLenganModel(o,sisi,matKulit,matBaju){
+  var wanita = o.jenis==="wanita";
+  var bahu = new THREE.Group();
+  bahu.position.set((wanita?0.185:0.215)*sisi,1.40,0);
+  bahu.add(bolaM(wanita?0.05:0.058,matBaju,0,0.01,0,1,1.05,1));           // bahu / lengan baju
+  var atasMat = wanita?matKulit:matBaju;                                 // gaun tanpa lengan, kemeja berlengan
+  bahu.add(kapsulM(wanita?0.046:0.056,0.2,atasMat,0,-0.15,0));
+  var siku = new THREE.Group(); siku.position.y = -0.29; bahu.add(siku);
+  siku.add(bolaM(0.04,matKulit,0,0,0,0.9,0.9,0.9));
+  siku.add(kapsulM(0.041,0.18,matKulit,0,-0.125,0));
+  var tangan = buatTangan(matKulit,sisi); tangan.position.y = -0.27; siku.add(tangan);
+  // Pose 1: berdiri natural, tangan rileks sedikit menekuk ke depan
+  bahu.rotation.set(-0.07,0,(wanita?0.16:0.13)*sisi);
+  siku.rotation.x = -0.3;
+  return bahu;
+}
+
+function buatKakiModel(o,sisi,matKulit,matCelana,matSepatu){
+  var wanita = o.jenis==="wanita";
+  var pinggul = new THREE.Group();
+  pinggul.position.set((wanita?0.095:0.105)*sisi,0.9,0);
+  if(wanita){
+    pinggul.add(kapsulM(0.068,0.3,matKulit,0,-0.2,0));                  // paha, sebagian di dalam gaun
+  }else{
+    pinggul.add(kapsulM(0.082,0.3,matCelana,0,-0.2,0));                 // paha celana
+  }
+  var lutut = new THREE.Group(); lutut.position.y = -0.42; pinggul.add(lutut);
+  if(wanita){
+    lutut.add(kapsulM(0.05,0.26,matKulit,0,-0.19,0.004));               // betis
+    lutut.add(bolaM(0.045,matSepatu,0,-0.415,0.045,0.82,0.5,1.85));     // sepatu hak
+    lutut.add(bagian(new THREE.CylinderGeometry(0.011,0.014,0.075,10),matSepatu,0,-0.445,-0.035));
+  }else{
+    lutut.add(kapsulM(0.062,0.26,matCelana,0,-0.19,0));                 // betis celana
+    lutut.add(bolaM(0.052,matSepatu,0,-0.435,0.05,0.95,0.55,2.0));      // sepatu
+    lutut.add(bagian(new THREE.BoxGeometry(0.095,0.028,0.24),bahanModel("#e8e4da",0.7),0,-0.468,0.05));
+  }
+  pinggul.rotation.z = -0.035*sisi;
+  return pinggul;
+}
+
+function buatOrang(o){
+  var wanita = o.jenis==="wanita";
+  var g = new THREE.Group();
+  var matKulit = bahanModel(o.kulit,0.55);
+  var matRambut = bahanModel(o.rambut,0.82);
+  var matBaju = bahanModel(o.baju,0.72);
+  var matBawah = bahanModel(o.bawah||o.baju,0.78);
+  var matSepatu = bahanModel(o.sepatu||"#22242c",0.45);
+
+  // Leher dan badan
+  g.add(kapsulM(0.042,0.07,matKulit,0,1.465,0));
+  if(wanita){
+    // Gaun midi: leher, dada, pinggang ramping, pinggul, rok mengembang, lipatan bawah
+    g.add(latheM([[0.30,0.36],[0.285,0.44],[0.235,0.62],[0.19,0.82],[0.172,0.92],[0.128,1.08],
+                  [0.145,1.2],[0.158,1.28],[0.135,1.38],[0.085,1.45],[0.055,1.48]],matBaju,0.96,0.78));
+    var ikat = bagian(new THREE.TorusGeometry(0.128,0.018,12,36),bahanModel(o.aksen||"#e8c87a",0.4),0,1.085,0,0.96,1,0.78,Math.PI/2,0,0);
+    g.add(ikat);
+    for(var i=0;i<9;i++){                                                // lipatan rok
+      var a = (i/9)*Math.PI*2;
+      g.add(kapsulM(0.011,0.28,matBaju,Math.sin(a)*0.238,0.52,Math.cos(a)*0.185,Math.cos(a)*0.3,0,-Math.sin(a)*0.3));
+    }
+    g.add(bolaM(0.09,matKulit,0,1.425,0.01,1.25,0.62,0.8));             // dada atas / leher gaun
+  }else{
+    // Kemeja: bahu lebar, dada, perut, pinggang, ujung kemeja di pinggul
+    g.add(latheM([[0.175,0.86],[0.185,0.94],[0.168,1.08],[0.182,1.24],[0.19,1.34],
+                  [0.16,1.42],[0.085,1.47],[0.055,1.49]],matBaju,1.14,0.76));
+    g.add(latheM([[0.172,0.8],[0.18,0.88],[0.175,0.96]],matBawah,1.08,0.78)); // pinggul celana
+    var kerah = bagian(new THREE.TorusGeometry(0.068,0.02,10,28),matBaju,0,1.465,0.005,1,1,0.85,Math.PI/2-0.25,0,0);
+    g.add(kerah);
+    for(var k=0;k<4;k++) g.add(bolaM(0.011,bahanModel("#e8e4da",0.4),0,1.34-k*0.11,0.142-k*0.004,1,1,0.5)); // kancing
+    g.add(bagian(new THREE.BoxGeometry(0.075,0.09,0.012),matBaju,-0.095,1.27,0.128,1,1,1,0,0.18,0)); // saku
+  }
+
+  g.add(buatKepalaOrang(o,matKulit,matRambut));
+  g.add(buatLenganModel(o,-1,matKulit,matBaju));
+  g.add(buatLenganModel(o, 1,matKulit,matBaju));
+  g.add(buatKakiModel(o,-1,matKulit,matBawah,matSepatu));
+  g.add(buatKakiModel(o, 1,matKulit,matBawah,matSepatu));
+  g.scale.setScalar(o.skala||1);
+  return g;
+}
+
+var ORANG = {
+  wanitaA:{jenis:"wanita",kulit:"#e6ad7e",rambut:"#241610",baju:"#6e1f30",aksen:"#e8c87a",sepatu:"#2a1a1e",skala:0.97},
+  priaA:  {jenis:"pria",  kulit:"#c98f5f",rambut:"#17120e",baju:"#2c4a73",bawah:"#1f2430",sepatu:"#1d1f26",skala:1.02},
+  wanitaB:{jenis:"wanita",kulit:"#b57a4e",rambut:"#0f0c0a",baju:"#14665e",aksen:"#f2d492",sepatu:"#20181c",skala:0.94},
+  priaB:  {jenis:"pria",  kulit:"#e0aa7c",rambut:"#3a2618",baju:"#e6ddcb",bawah:"#5b4632",sepatu:"#3a2a1e",skala:1.0,jenggot:true}
+};
+function bangunModel(){
+  while(manekin.children.length) manekin.remove(manekin.children[0]);
+  var pilihan = S.model||"wanita";
+  var daftar = [];
+  if(pilihan==="pria") daftar = [[ORANG.priaA,0,0,0]];
+  else if(pilihan==="pasangan") daftar = [[ORANG.priaA,-0.36,-0.02,0.1],[ORANG.wanitaA,0.36,0.03,-0.1]];
+  else if(pilihan==="kelompok") daftar = [
+    [ORANG.wanitaB,-1.08,-0.06,0.14],[ORANG.priaA,-0.37,0.05,0.05],
+    [ORANG.wanitaA,0.37,0.05,-0.05],[ORANG.priaB,1.08,-0.06,-0.14]];
+  else daftar = [[ORANG.wanitaA,0,0,0]];
+  daftar.forEach(function(d){
+    var orang = buatOrang(d[0]);
+    orang.position.set(d[1],0,d[2]);
+    orang.rotation.y = d[3];
+    manekin.add(orang);
+  });
+  modelTerpasang = pilihan;
 }
 function terapkanPose(){
-  var p=S.pose;
-  kubus.visible = (p===1);
-  badanGrup.position.y = p===1 ? -0.34 : 0;
-  gaunMesh.scale.y = p===1 ? 0.62 : 1;
-  gaunMesh.position.y = p===1 ? 0.78 : 0.55;
-  pahaKiri.rotation.x = pahaKanan.rotation.x = p===1 ? -1.45 : 0;
-  betisKiri.rotation.x = betisKanan.rotation.x = p===1 ? 1.42 : 0;
-  pahaKiri.position.y = pahaKanan.position.y = p===1 ? 0.58 : 0.92;
-  if(p===0){ // berdiri elegan, satu tangan terangkat lembut
-    lenganKiri.rotation.set(0.15,0,0.28); sikuKiri.rotation.x=-0.35;
-    lenganKanan.rotation.set(-0.5,0,-0.85); sikuKanan.rotation.x=-0.9;
-    kepalaGrup.rotation.set(0.06,0.25,0.05);
-  }else if(p===1){ // duduk di kubus
-    lenganKiri.rotation.set(-0.55,0,0.35); sikuKiri.rotation.x=-0.5;
-    lenganKanan.rotation.set(-0.2,0,-0.3); sikuKanan.rotation.x=-1.15;
-    kepalaGrup.rotation.set(-0.04,-0.2,-0.04);
-  }else{ // tangan di pinggang, menoleh
-    lenganKiri.rotation.set(0.1,0,0.95); sikuKiri.rotation.x=-1.5;
-    lenganKanan.rotation.set(0.1,0,-0.95); sikuKanan.rotation.x=-1.5;
-    kepalaGrup.rotation.set(0.02,0.65,0.08);
-  }
-  manekin.rotation.y = S.putar*Math.PI/180;
+  if(modelTerpasang !== (S.model||"wanita")) bangunModel();
+  manekin.rotation.y = (S.putar||0)*Math.PI/180;
 }
-buatManekin();
+bangunModel();
 
 /* ============ Visual lampu ============ */
 var visualLampu = {}; // id -> {grup,kepala,spot,garis,ring,hit,depan,label}
@@ -727,7 +899,7 @@ function panelLampu(){
   Object.keys(JENIS).forEach(function(k){
     h+='<button class="tbtn" data-tambah="'+k+'">'+JENIS[k].nama+'<small>'+JENIS[k].ket+'</small></button>';
   });
-  h+='</div><div class="barisTombol"><button class="tbtn" id="btnHapus">🗑 Hapus lampu terpilih</button></div>';
+  h+='</div><div class="barisTombol"><button class="tbtn bahaya" id="btnHapus"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Hapus lampu terpilih</button></div>';
   h+='<h2 style="margin-top:14px">Cahaya ruangan</h2><p class="ket">Cahaya umum studio di luar lampu. Kecilkan biar efek lampu lebih terasa.</p>'
     +'<label class="geser">Terang ruangan <b id="ruangNilai">'+S.ruangan+'%</b></label>'
     +'<input type="range" id="ruangGeser" min="0" max="100" step="0.5" value="'+S.ruangan+'">'
@@ -811,11 +983,11 @@ function panelAtur(){
   var h='<h2>Atur: '+esc(l.nama)+' · '+JENIS[l.jenis].nama+'</h2>'
     +'<p class="ket" id="infoAtur">Jarak ke subjek '+jarakLampu(l).toFixed(2)+' m, sudut '+sudutLampu(l)+'° dari depan. Geser lampu di gambar atau denah juga bisa.</p>'
     +'<label class="geser" style="font-size:14px">Tinggi lampu <b id="gTinggiNilai">'+l.h.toFixed(2)+' m</b></label>'
-    +'<div class="barisTombol"><button class="tbtn" id="btnRendah" style="flex:1;padding:11px;font-weight:700">⬇ Rendahkan</button>'
-    +'<button class="tbtn" id="btnTinggi" style="flex:1;padding:11px;font-weight:700">⬆ Tinggikan</button></div>'
+    +'<div class="barisTombol"><button class="tbtn" id="btnRendah"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Rendahkan</button>'
+    +'<button class="tbtn" id="btnTinggi"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Tinggikan</button></div>'
     +'<input type="range" id="gTinggi" min="0.3" max="3.5" step="0.05" value="'+l.h+'" style="height:34px">'
     +'<p class="ket">Geser buat naik-turun kepala lampu, 0,3 sampai 3,5 meter. Cahayanya langsung berubah.</p>'
-    +'<div class="barisTombol"><button class="tbtn" id="btnAtasKepala" style="flex:1;padding:12px;font-weight:700">⬇ Di Atas Kepala</button></div>'
+    +'<div class="barisTombol"><button class="tbtn utama" id="btnAtasKepala"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Di Atas Kepala</button></div>'
     +'<p class="ket">Top down: lampu pindah tepat di atas kepala model, cahaya jatuh tegak lurus ke bawah, bayangan lurus di bawah badan dan mata masuk bayangan. Tingginya mengikuti slider tinggi di atas.</p>'
     +geser("gKuat","Kekuatan flash",0,6,1,l.idx,function(v){return PECAHAN[v];})
     +geser("gSudut","Sudut arah, putar mengelilingi subjek",-180,180,1,sudutLampu(l),function(v){return Math.round(v)+"°";})
@@ -886,16 +1058,16 @@ function perbaruiInfoAtur(){
 var WARNA_LATAR=["#8d939e","#e8e9ec","#2b2e36","#101014","#7a2436","#274156","#1f4d3a","#c9a86a","#e5c8c0","#5b4a8a","#b3541e","#3f6212"];
 var WARNA_LANTAI=["#565b64","#d8dbe0","#26282f","#6b5138","#8a6f4d","#334155","#7f1d2d","#14532d"];
 function panelStudio(){
-  var h='<h2>Studio</h2><label class="geser">Warna backdrop, latar belakang</label><div class="swatches">';
+  var h='<h2>Studio</h2><label class="geser">Model</label><div class="barisTombol">';
+  [["wanita","Wanita"],["pria","Pria"],["pasangan","Pria + Wanita"],["kelompok","Kelompok"]].forEach(function(m){
+    h+='<button class="tbtn'+((S.model||"wanita")===m[0]?" aktif":"")+'" data-model="'+m[0]+'">'+m[1]+'</button>';
+  });
+  h+='</div><label class="geser">Warna backdrop, latar belakang</label><div class="swatches">';
   WARNA_LATAR.forEach(function(w){h+='<button class="swatch'+(S.latar===w?" aktif":"")+'" data-latar="'+w+'" style="background:'+w+'"></button>';});
   h+='</div><label class="geser">Warna lantai</label><div class="swatches">';
   WARNA_LANTAI.forEach(function(w){h+='<button class="swatch'+(S.lantai===w?" aktif":"")+'" data-lantai="'+w+'" style="background:'+w+'"></button>';});
-  h+='</div><label class="geser">Pose manekin</label><div class="barisTombol">';
-  ["Berdiri elegan","Duduk di kubus","Tangan di pinggang"].forEach(function(n,i){
-    h+='<button class="tbtn'+(S.pose===i?" aktif":"")+'" data-pose="'+i+'">'+n+'</button>';
-  });
   h+='</div>'
-    +geser("gPutar","Putar manekin",-180,180,1,S.putar,function(v){return Math.round(v)+"°";})
+    +geser("gPutar","Putar model",-180,180,1,S.putar,function(v){return Math.round(v)+"°";})
     +geser("gLebar","Lebar ruangan",4,10,0.5,S.lebar,function(v){return v+" m";})
     +geser("gDalam","Dalam ruangan",5,12,0.5,S.dalam,function(v){return v+" m";});
   panel.innerHTML=h;
@@ -905,8 +1077,8 @@ function panelStudio(){
   panel.querySelectorAll("[data-lantai]").forEach(function(b){
     b.addEventListener("click",function(){S.lantai=b.getAttribute("data-lantai");buatStudio();gambarPanel();gambarDenah();catatRiwayat();});
   });
-  panel.querySelectorAll("[data-pose]").forEach(function(b){
-    b.addEventListener("click",function(){S.pose=+b.getAttribute("data-pose");terapkanPose();gambarPanel();catatRiwayat();});
+  panel.querySelectorAll("[data-model]").forEach(function(b){
+    b.addEventListener("click",function(){S.model=b.getAttribute("data-model");terapkanPose();gambarPanel();catatRiwayat();});
   });
   sambungGeser("gPutar",function(v){return Math.round(v)+"°";},function(v){S.putar=v;terapkanPose();});
   sambungGeser("gLebar",function(v){return v+" m";},function(v){S.lebar=v;buatStudio();gambarDenah();});
@@ -957,7 +1129,7 @@ function panelGaya(){
     h+='<button class="tbtn" data-preset="'+i+'">'+p.nama+'<small>'+p.ket+' · '+p.lampu.length+' lampu</small></button>';
   });
   h+='</div><h2 style="margin-top:14px">Racikan Saya</h2>'
-    +'<div class="barisTombol"><button class="tbtn" id="btnSimpanGaya">💾 Simpan racikan sekarang</button></div><div id="daftarGaya"></div>';
+    +'<div class="barisTombol"><button class="tbtn" id="btnSimpanGaya"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Simpan racikan sekarang</button></div><div id="daftarGaya"></div>';
   panel.innerHTML=h;
   panel.querySelectorAll("[data-preset]").forEach(function(b){
     b.addEventListener("click",function(){pasangPreset(PRESET[+b.getAttribute("data-preset")]);});
@@ -1172,6 +1344,44 @@ document.getElementById("btnCekUpdate").addEventListener("click",function(){
     });
 });
 document.getElementById("versiTeks").textContent=VERSI;
+
+/* ============ Tutorial setelah instal, tampil sekali ============ */
+var LANGKAH_TUTORIAL=[
+ {judul:"Selamat datang di Light Lab",isi:"Ini tempat latihan cahaya studio. Seret lampunya, cahayanya langsung berubah. Nenk pandu sebentar, cuma 5 langkah."},
+ {judul:"Geser, putar, zoom",isi:"Seret lampu buat memindah posisinya. Seret area kosong buat memutar pandangan 360 derajat. Cubit buat zoom mendekat dan menjauh."},
+ {judul:"Atur tinggi lampu",isi:"Buka tab Atur di bawah. Tekan Rendahkan atau Tinggikan, atau seret garis tingginya. Lampunya bisa serendah 0,3 meter sampai setinggi 3,5 meter."},
+ {judul:"Coba gaya Top Down",isi:"Buka tab Gaya, pilih Top Down yang paling pertama. Lampunya pindah tepat di atas kepala model, cahayanya jatuh tegak lurus ke bawah."},
+ {judul:"Simpan dan perbarui",isi:"Tombol Tangkap PNG buat menyimpan gambar hasil racikan. Tombol Perbarui di atas buat mengambil versi terbaru, tidak perlu download APK lagi. Selamat mencoba, Paduka."}
+];
+var langkahTutorial=0;
+function gambarTutorial(){
+  var l=LANGKAH_TUTORIAL[langkahTutorial];
+  document.getElementById("tutorialLangkah").textContent="Langkah "+(langkahTutorial+1)+" dari "+LANGKAH_TUTORIAL.length;
+  document.getElementById("tutorialJudul").textContent=l.judul;
+  document.getElementById("tutorialIsi").textContent=l.isi;
+  document.getElementById("btnTutorialLanjut").textContent=
+    langkahTutorial===LANGKAH_TUTORIAL.length-1?"Mulai Pakai":"Lanjut";
+  var titik="";
+  LANGKAH_TUTORIAL.forEach(function(_,i){titik+='<span class="'+(i===langkahTutorial?"aktif":"")+'"></span>';});
+  document.getElementById("tutorialTitik").innerHTML=titik;
+}
+function tutupTutorial(){
+  document.getElementById("tutorial").style.display="none";
+  try{localStorage.setItem("lightlab_tutorial_v1","selesai");}catch(e){}
+}
+document.getElementById("btnTutorialLewati").addEventListener("click",tutupTutorial);
+document.getElementById("btnTutorialLanjut").addEventListener("click",function(){
+  if(langkahTutorial>=LANGKAH_TUTORIAL.length-1){tutupTutorial();return;}
+  langkahTutorial++; gambarTutorial();
+});
+(function(){
+  var sudah=false;
+  try{sudah=localStorage.getItem("lightlab_tutorial_v1")==="selesai";}catch(e){}
+  if(!sudah||location.search.indexOf("tutorial=1")>=0){
+    gambarTutorial();
+    document.getElementById("tutorial").style.display="flex";
+  }
+})();
 if(window.AndroidUpdate&&AndroidUpdate.konfirmasiMuat){ try{AndroidUpdate.konfirmasiMuat();}catch(e){} }
 
 /* ============ Mulai ============ */
